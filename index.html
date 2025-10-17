@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>AudioBook - Dom Casmurro</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-book-open"></i> AudioBook Player</h1>
+            <p class="subtitle">Uma experiência imersiva de leitura por áudio</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Book Cover Section -->
+            <div class="book-section">
+                <div class="book-cover">
+                    <img src="assets/images/dom-casmurro.jpeg" alt="Dom Casmurro" id="bookCover">
+                    <div class="book-info">
+                        <h2 id="bookTitle">Dom Casmurro</h2>
+                        <p id="bookAuthor">Machado de Assis</p>
+                    </div>
+                </div>
+
+                <!-- Audio Player -->
+                <div class="player-container">
+                    <div class="player-header">
+                        <h3 id="currentChapter">Capítulo 1</h3>
+                        <span id="chapterDuration">00:00 / 00:00</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">00:00</span>
+                            <span id="totalTime">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Audio Element -->
+                    <audio id="audioPlayer" preload="metadata"></audio>
+
+                    <!-- Player Controls -->
+                    <div class="controls">
+                        <button class="control-btn" id="prevBtn" title="Capítulo Anterior">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        <button class="control-btn" id="rewindBtn" title="Retroceder 10s">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button class="control-btn play-btn" id="playPauseBtn" title="Play/Pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn" id="forwardBtn" title="Avançar 10s">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="control-btn" id="nextBtn" title="Próximo Capítulo">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                    </div>
+
+                    <!-- Volume Control -->
+                    <div class="volume-control">
+                        <i class="fas fa-volume-up" id="volumeIcon"></i>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+                        <span id="volumeValue">70%</span>
+                    </div>
+
+                    <!-- Playback Speed -->
+                    <div class="speed-control">
+                        <label for="speedSelect"><i class="fas fa-tachometer-alt"></i> Velocidade:</label>
+                        <select id="speedSelect" class="speed-select">
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2.0x</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playlist Section -->
+            <div class="playlist-section">
+                <div class="playlist-header">
+                    <h3><i class="fas fa-list"></i> Lista de Capítulos</h3>
+                    <button class="toggle-playlist" id="togglePlaylist">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="playlist" id="playlist">
+                    <!-- Chapters will be dynamically loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 AudioBook Player | Desenvolvido com <i class="fas fa-heart"></i></p>
+        </footer>
+    </div>
+
+    <script src="./assets/js/script.js"></script>
+</body>
+</html>
